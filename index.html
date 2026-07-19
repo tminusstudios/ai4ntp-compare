@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI4NTP · Design Bake-off</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#0F1113; --cream:#FAF7F0; --lime:#D4FF3A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--ink); color: var(--cream); font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; display: flex; flex-direction: column; overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(250,247,240,.12); flex-shrink: 0; }
+  .bar h1 { font-family: "JetBrains Mono", "SF Mono", monospace; font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+  .toggle { display: flex; gap: 6px; }
+  .toggle button { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(250,247,240,.25); background: transparent; color: rgba(250,247,240,.7); cursor: pointer; }
+  .toggle button.on { background: var(--lime); border-color: var(--lime); color: var(--ink); font-weight: 700; }
+  .stage { flex: 1; display: flex; gap: 1px; background: rgba(250,247,240,.12); min-height: 0; overflow-x: auto; }
+  .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: var(--ink); }
+  body.mobile .col { flex: 0 0 400px; }
+  .col-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid rgba(250,247,240,.12); flex-shrink: 0; }
+  .chip { width: 22px; height: 22px; border-radius: 6px; background: var(--lime); color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .col-head .name { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  .col-head .note { font-size: 11px; color: rgba(250,247,240,.45); margin-left: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .col-head a { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); text-decoration: none; border: 1px solid rgba(212,255,58,.4); padding: 5px 10px; border-radius: 999px; flex-shrink: 0; }
+  .col-head a:hover { background: var(--lime); color: var(--ink); }
+  .col iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  @media (max-width: 900px) {
+    .note { display: none; }
+    .stage { overflow-x: auto; }
+    .col { flex: 0 0 78vw; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <h1><span class="dot"></span>AI4NTP — Design Bake-off</h1>
+    <div class="toggle">
+      <button id="t-desktop" class="on" type="button">Desktop</button>
+      <button id="t-mobile" type="button">Mobile 390px</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="col">
+      <div class="col-head">
+        <span class="chip">A</span><span class="name">React Redesign</span>
+        <span class="note">the polished concept · try the ● ○ ◐ theme toggle in its nav</span>
+        <a href="https://tminusstudios.github.io/ai4ntp-react-preview/" target="_blank" rel="noopener">Open ↗</a>
+      </div>
+      <iframe src="https://tminusstudios.github.io/ai4ntp-react-preview/" title="React Redesign" loading="lazy"></iframe>
+    </div>
+    <div class="col">
+      <div class="col-head">
+        <span class="chip">B</span><span class="name">Static Port</span>
+        <span class="note">the redesign on your real stack · SEO-safe, fast, production candidate</span>
+        <a href="https://tminusstudios.github.io/ai4ntp-preview/" target="_blank" rel="noopener">Open ↗</a>
+      </div>
+      <iframe src="https://tminusstudios.github.io/ai4ntp-preview/" title="Static Port" loading="lazy"></iframe>
+    </div>
+    <div class="col">
+      <div class="col-head">
+        <span class="chip">C</span><span class="name">Live Site</span>
+        <span class="note">ai4ntp.com as it stands today</span>
+        <a href="https://ai4ntp.com/" target="_blank" rel="noopener">Open ↗</a>
+      </div>
+      <iframe src="https://ai4ntp.com/" title="Live site" loading="lazy"></iframe>
+    </div>
+  </div>
+  <script>
+    var d = document.getElementById('t-desktop'), m = document.getElementById('t-mobile');
+    d.addEventListener('click', function () { document.body.classList.remove('mobile'); d.classList.add('on'); m.classList.remove('on'); });
+    m.addEventListener('click', function () { document.body.classList.add('mobile'); m.classList.add('on'); d.classList.remove('on'); });
+  </script>
+</body>
+</html>
